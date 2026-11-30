@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets the character format and makes the website fit different screen sizes -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSITWEAVE | Urban Mobility Intelligence</title>
+    <!-- Connects the HTML page to the CSS design file -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-container">
+    <!-- SIDEBAR: Contains the logo and navigation buttons -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>TRANSITWEAVE</h2>
+            <p>THE MISSING LINK</p>
+        </div>
+        <!-- Each button opens a different page using its data-page value -->
+        <nav>
+            <button data-page="home" class="active">Home</button>
+            <button data-page="about">About TRANSITWEAVE</button>
+            <button data-page="journey">Journey Connector</button>
+            <button data-page="lastmile">Last-Mile Scanner</button>
+            <button data-page="missing">Missing Link Detector</button>
+            <button data-page="equity">Mobility Equity</button>
+        </nav>
+        <div class="sidebar-footer">
+            <p>URBAN MOBILITY INTELLIGENCE</p>
+            <p>DUBAI, UAE</p>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT: Holds all the website pages -->
+    <main class="main-content">
+        <!-- Top bar shown above the main page content -->
+        <header class="topbar">
+            <p>URBAN MOBILITY INTELLIGENCE / DUBAI</p>
+        </header>
+        <!-- HOME PAGE: The first page visitors see -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <p class="eyebrow">SMARTER CITIES. CONNECTED MOVEMENT.</p>
+                <h1>Bridging the gaps<br>in urban mobility.</h1>
+                <p>
+                    TRANSITWEAVE analyses pedestrian connectivity,
+                    identifies potential network gaps and explores
+                    mobility equity across Dubai.
+                </p>
+            </div>
+            <!-- Introduces the four main modules -->
+            <div class="module-grid">
+                <div class="module-card">
+                    <h3>01 / Journey Connector</h3>
+                    <p>Explore pedestrian routes between locations.</p>
+                </div>
+                <div class="module-card">
+                    <h3>02 / Last-Mile Scanner</h3>
+                    <p>Analyse nearby pedestrian network coverage.</p>
+                </div>
+                <div class="module-card">
+                    <h3>03 / Missing Link Detector</h3>
+                    <p>Identify potential disconnected network sections.</p>
+                </div>
+                <div class="module-card">
+                    <h3>04 / Mobility Equity</h3>
+                    <p>Compare pedestrian network indicators between areas.</p>
+                </div>
+            </div>
+        </section>
+<!-- ABOUT PAGE: Explains the project and its purpose -->
+<section id="about" class="page">
+    <div class="page-header">
+        <h1>About TRANSITWEAVE</h1>
+        <p>Rethinking the way we connect through cities.</p>
+    </div>
+    <div class="content-card">
+        <h2>What is TRANSITWEAVE?</h2>
+        <p>
+            TRANSITWEAVE is a pedestrian mobility analysis platform
+            designed to explore gaps in urban walking networks and
+            improve the understanding of last-mile connectivity.
+        </p>
+    </div>
+    <div class="content-card">
+        <h2>The Problem</h2>
+        <p>
+            Even in well-developed urban areas, pedestrians may
+            encounter disconnected pathways, difficult connections
+            and gaps between important destinations and transport
+            facilities.
+        </p>
+        <p>
+            TRANSITWEAVE aims to identify and analyse these
+            challenges using mapped pedestrian network data.
+        </p>
+    </div>
+    <!-- Explains what each of the four modules does -->
+    <div class="content-card">
+        <h2>Our Four Modules</h2>
+        <h3>01. Journey Connector</h3>
+        <p>Uses the pedestrian network to calculate walking routes 
+            between two selected locations. It finds the nearest network nodes to the selected points and applies NetworkX's shortest-path algorithm, using pathway lengths as edge weights, to identify the shortest available route. Alternative routes can also be explored.</p>
+        <h3>02. Last-Mile Scanner</h3>
+        <p>Examines the pedestrian network within a selected radius of a transport location. It calculates the number of nodes, connections, total pathway length, path density and the proportion of nodes in the largest connected component. These indicators are combined into a score out of 100, allocating 
+            70 points to density and 30 to connectivity.</p>
+        <h3>03. Missing Link Detector</h3>
+        <p>Examines disconnected components of the pedestrian network and searches for nearby pathway sections that could potentially be connected. It calculates the geographical distance between candidate sections and identifies potential gaps according to the selected distance threshold,
+             helping highlight areas for further investigation.</p>
+        <h3>04. Mobility Equity</h3>
+        <p>Compares pedestrian network density across two selected areas within a 500-metre radius. It calculates the total mapped pathway length per square kilometre and converts this into a normalized score out of 100 using a density benchmark of 35. The difference between the two scores highlights
+             variations in mapped pedestrian infrastructure.</p>
+    </div>
+    <div class="content-card">
+        <h2>Our Vision</h2>
+        <p>
+            To encourage more connected, accessible and
+            pedestrian-friendly urban environments through
+            data-driven analysis.
+        </p>
+    </div>
+    <!-- Connects the project to the United Nations SDG 11 -->
+    <div class="content-card">
+        <h2>Our Sustainable Development Goal</h2>
+        <h3>UN SDG 11 — Sustainable Cities and Communities</h3>
+        <p>
+            TRANSITWEAVE supports the broader vision of making
+            cities inclusive, safe, resilient and sustainable.
+        </p>
+    </div>
+</section>
+        <!-- MODULE 01: JOURNEY CONNECTOR -->
+        <section id="journey" class="page">
+            <div class="page-heading">
+                <p class="eyebrow">MODULE 01</p>
+                <h1>Journey Connector</h1>
+                <p>Explore pedestrian connectivity between destinations.</p>
+            </div>
+            <!-- Input area for the starting point, destination and route preference -->
+            <div class="module-panel">
+                <label for="start-location">Starting location</label>
+                <input id="start-location"
+                       type="text"
+                       placeholder="Enter starting location">
+                <label for="end-location">Destination</label>
+                <input id="end-location"
+                       type="text"
+                       placeholder="Enter destination">
+                <label for="route-preference">Route preference</label>
+                <select id="route-preference">
+                    <option value="shortest">Shortest</option>
+                    <option value="fastest">Fastest</option>
+                    <option value="least-walking">Least walking</option>
+                </select>
+                <!-- These buttons trigger the journey analysis in JavaScript -->
+                <button id="analyse-journey" class="primary-button">
+                    Analyse Journey
+                </button>
+                <button id="analyse-multimodal" class="primary-button">
+    Analyse Walk + Metro + Bus
+</button>
+            </div>
+            <!-- JavaScript displays the route results and map in these containers -->
+            <div id="journey-results" class="results-area"></div>
+            <div id="journey-map" class="map-container"></div>
+            <div id="multimodal-results" class="results-area"></div>
+        </section>
+        <!-- MODULE 02: LAST-MILE SCANNER -->
+        <section id="lastmile" class="page">
+            <div class="page-heading">
+                <p class="eyebrow">MODULE 02</p>
+                <h1>Last-Mile Scanner</h1>
+                <p>
+                    Examine pedestrian network coverage around
+                    selected locations.
+                </p>
+            </div>
+            <!-- Lets the user choose a transport location -->
+            <div class="module-panel">
+                <label for="scan-location">Location</label>
+<select id="scan-location">
+    <option value="business-bay">Business Bay Metro Station</option>
+    <option value="burj-khalifa">Burj Khalifa / Dubai Mall Metro Station</option>
+    <option value="difc">Financial Centre Metro Station</option>
+</select>
+                <!-- Sets how far around the selected location the network is scanned -->
+                <label for="walking-distance">
+                    Scanning radius (metres)
+                </label>
+                <select id="walking-distance">
+                    <option value="250">250 metres</option>
+                    <option value="500" selected>500 metres</option>
+                    <option value="750">750 metres</option>
+                    <option value="1000">1000 metres</option>
+                </select>
+                <button id="scan-accessibility" class="primary-button">
+                    Scan Pedestrian Network
+                </button>
+            </div>
+            <!-- Displays the scanner results -->
+            <div id="accessibility-result" class="results-area"></div>
+        </section>
+        <!-- MODULE 03: MISSING LINK DETECTOR -->
+        <section id="missing" class="page">
+            <div class="page-heading">
+                <p class="eyebrow">MODULE 03</p>
+                <h1>Missing Link Detector</h1>
+                <p>
+                    Identify potential gaps between disconnected
+                    pedestrian network sections.
+                </p>
+            </div>
+            <!-- Lets the user choose the maximum gap distance to check -->
+            <div class="module-panel">
+                <label for="gap-sensitivity">
+                    Gap detection sensitivity
+                </label>
+                <select id="gap-sensitivity">
+                    <option value="25">25 metres</option>
+                    <option value="50" selected>50 metres</option>
+                    <option value="100">100 metres</option>
+                    <option value="150">150 metres</option>
+                </select>
+                <button id="detect-gaps" class="primary-button">
+                    Detect Potential Gaps
+                </button>
+            </div>
+            <!-- Displays the detected gap candidates and map -->
+            <div id="gap-result" class="results-area"></div>
+        </section>
+        <!-- MODULE 04: MOBILITY EQUITY -->
+        <section id="equity" class="page">
+            <div class="page-heading">
+                <p class="eyebrow">MODULE 04</p>
+                <h1>Mobility Equity</h1>
+                <p>
+                    Compare mapped pedestrian network indicators
+                    across two areas.
+                </p>
+            </div>
+            <!-- Lets the user enter the two areas to compare -->
+            <div class="module-panel">
+                <label for="equity-area-one">First area</label>
+                <input id="equity-area-one"
+                       type="text"
+                       value="Business Bay"
+                       placeholder="Enter first area">
+                <label for="equity-area-two">Second area</label>
+                <input id="equity-area-two"
+                       type="text"
+                       value="Downtown Dubai"
+                       placeholder="Enter second area">
+                <button id="compare-equity" class="primary-button">
+                    Compare Areas
+                </button>
+            </div>
+            <!-- Displays the comparison scores and results -->
+            <div id="equity-result" class="results-area"></div>
+        </section>
+    </main>
+</div>
+<!-- Loads JavaScript after the page elements so it can find and control them -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

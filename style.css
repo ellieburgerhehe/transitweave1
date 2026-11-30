@@ -1,0 +1,453 @@
+/* Resets spacing and keeps element sizes predictable. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Sets the website's font, background and text colour. */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #080f1c;
+    color: #70abd0;
+}
+
+/* Places the sidebar and main content side by side. */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Styles the left navigation sidebar. */
+.sidebar {
+    width: 250px;
+    background-color: #0d2e58;
+    padding: 30px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #1d3042;
+}
+
+/* Styles the TRANSITWEAVE name. */
+.brand h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+/* Highlights part of the project name. */
+.brand h1 span {
+    color: #20c9b0;
+}
+
+/* Styles the small tagline below the name. */
+.brand p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8295a8;
+    margin-top: 7px;
+}
+
+/* Arranges navigation buttons vertically. */
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 55px;
+}
+
+/* Sets the default appearance of navigation buttons. */
+.nav-link {
+    background: transparent;
+    border: none;
+    color: #9aabbc;
+    padding: 14px;
+    text-align: left;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+/* Highlights buttons when hovered over or selected. */
+.nav-link:hover,
+.nav-link.active {
+    background-color: #163344;
+    color: #25d5bd;
+}
+
+/* Adds a dividing line above the sidebar footer. */
+.sidebar-footer {
+    border-top: 1px solid #26394a;
+    padding-top: 20px;
+}
+
+/* Highlights the footer heading. */
+.sidebar-footer p {
+    color: #25d5bd;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* Styles the smaller footer text. */
+.sidebar-footer span {
+    font-size: 11px;
+    color: #8295a8;
+}
+
+/* Gives the main content the remaining screen space. */
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+/* Styles and arranges the top information bar. */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #1d3042;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8295a8;
+}
+
+/* Highlights text in the topbar. */
+.topbar span {
+    color: #25d5bd;
+}
+
+/* Creates the homepage introduction banner. */
+.hero {
+    margin-top: 45px;
+    padding: 55px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #142d40, #10243a);
+    border: 1px solid #24475a;
+}
+
+/* Styles the small labels above headings. */
+.eyebrow {
+    color: #25d5bd;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+/* Sets the size and spacing of the homepage heading. */
+.hero h2 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* Highlights part of the homepage heading. */
+.hero h2 span {
+    color: #25d5bd;
+}
+
+/* Styles the homepage description. */
+.hero-description {
+    color: #a6b6c5;
+    line-height: 1.8;
+    max-width: 570px;
+    font-size: 14px;
+}
+
+/* Styles the main homepage button. */
+.primary-button {
+    margin-top: 30px;
+    padding: 14px 22px;
+    background-color: #20c9b0;
+    color: #07131f;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Brightens the button when hovered over. */
+.primary-button:hover {
+    background-color: #52e5d0;
+}
+
+/* Arranges section headings and their descriptions. */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 55px 0 25px;
+}
+
+/* Styles section titles. */
+.section-heading h2 {
+    font-size: 25px;
+}
+
+/* Styles the text beside section titles. */
+.section-heading > p {
+    color: #3eadc3;
+    font-size: 12px;
+}
+
+/* Displays module cards in two columns. */
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Styles the individual module cards. */
+.module-card {
+    background-color: #101f30;
+    border: 1px solid #21384c;
+    padding: 27px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* Lifts the card slightly when hovered over. */
+.module-card:hover {
+    transform: translateY(-4px);
+    border-color: #20c9b0;
+}
+
+/* Styles the module numbers. */
+.module-number {
+    color: #25d5bd;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Styles the module titles. */
+.module-card h3 {
+    margin: 18px 0 12px;
+    font-size: 18px;
+}
+
+/* Styles the module descriptions. */
+.module-card p {
+    color: #9aabbc;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+/* Styles the buttons inside module cards. */
+.module-card button {
+    margin-top: 20px;
+    background: transparent;
+    border: none;
+    color: #25d5bd;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Creates the panel explaining the project approach. */
+.approach-panel {
+    margin-top: 30px;
+    padding: 35px;
+    background-color: #0e1b2a;
+    border: 1px solid #20364a;
+    border-radius: 10px;
+}
+
+/* Styles the approach panel heading. */
+.approach-panel h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Styles the approach panel description. */
+.approach-panel > p:last-child {
+    color: #9aabbc;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+/* Hides pages that are not currently selected. */
+.page {
+    display: none;
+    padding-top: 45px;
+}
+
+/* Displays the currently selected page. */
+.page.active {
+    display: block;
+}
+
+/* Styles headings inside website pages. */
+.page h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+/* Styles the final paragraph on each page. */
+.page > p:last-child {
+    color: #9aabbc;
+    line-height: 1.8;
+}
+
+/* Styles the website footer. */
+footer {
+    margin-top: 65px;
+    padding-top: 20px;
+    border-top: 1px solid #20364a;
+    color: #71869a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Adjusts the layout for medium-sized screens. */
+@media (max-width: 850px) {
+    .sidebar {
+        width: 200px;
+    }
+    .main-content {
+        padding: 25px;
+    }
+    .hero {
+        padding: 35px;
+    }
+    .hero h2 {
+        font-size: 38px;
+    }
+}
+
+/* Adjusts the layout for mobile screens. */
+@media (max-width: 600px) {
+    /* Stacks the sidebar above the main content. */
+    .app-container {
+        flex-direction: column;
+    }
+    /* Makes the sidebar fill the screen width. */
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+    /* Arranges navigation buttons horizontally. */
+    .navigation {
+        margin-top: 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    /* Reduces navigation button padding. */
+    .nav-link {
+        padding: 10px;
+    }
+    /* Hides the sidebar footer on mobile. */
+    .sidebar-footer {
+        display: none;
+    }
+    /* Reduces the main content spacing. */
+    .main-content {
+        padding: 20px;
+    }
+    /* Displays module cards in a single column. */
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+    /* Stacks the section heading and description. */
+    .section-heading {
+        display: block;
+    }
+    /* Adds space above the section description. */
+    .section-heading > p {
+        margin-top: 10px;
+    }
+    /* Reduces the homepage heading size. */
+    .hero h2 {
+        font-size: 34px;
+    }
+}
+
+/* Adds space above the Journey Connector results. */
+#journey-results {
+    margin-top: 25px;
+}
+
+/* Styles each alternative walking route card. */
+.route-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    transition: transform 0.2s ease;
+}
+
+/* Lifts the route card slightly when hovered over. */
+.route-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Makes the Journey Connector map display correctly. */
+#journey-map iframe {
+    display: block;
+}
+
+/* Styles the result cards used by the project modules. */
+.module-result-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+/* Styles the headings inside result cards. */
+.module-result-card h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+/* Styles the text inside result cards. */
+.module-result-card p {
+    line-height: 1.7;
+    color: #b5c3d0;
+}
+
+/* Styles the explanatory notes below module results. */
+.module-note {
+    color: #a8b8c8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* Sets the size and appearance of the analysis maps. */
+#journey-map iframe,
+#gap-result iframe {
+    display: block;
+    width: 100%;
+    min-height: 450px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* Places the two Mobility Equity cards side by side. */
+.equity-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+/* Styles each area in the equity comparison. */
+.equity-comparison > div {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* Stacks the equity comparison cards on mobile. */
+@media (max-width: 600px) {
+    .equity-comparison {
+        grid-template-columns: 1fr;
+    }
+}
